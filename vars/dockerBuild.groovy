@@ -1,6 +1,5 @@
 // dockerBuild.groovy 
 // TODO: Add project detector class from src 
-
 def call(Map config = [:]){
     def imageName = config.imageName
     def imageTag = config.imageTag ?: "1.0.${env.BUILD_NUMBER}"

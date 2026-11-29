@@ -56,6 +56,7 @@ pipeline {
                     dockerfile: "lib.Dockerfile" ,
                     template: "react.Dockerfile"
                 )
+                
                }
             }
         }
