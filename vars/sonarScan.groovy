@@ -1,5 +1,5 @@
 
-
+// SonarScan.groovy
 def call(String name,String key ,String version){
         withSonarQubeEnv(credentialsId: 'SONAR-TOKEN',
          installationName: 'sonar-scanner') {
