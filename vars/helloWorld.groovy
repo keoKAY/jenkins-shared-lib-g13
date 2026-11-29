@@ -1,4 +1,4 @@
-import utils.docker; 
+import utils.docker.Constant; 
 def call(){
    sh """
     echo "${Constant.EMAIL_MESSAGE}"
