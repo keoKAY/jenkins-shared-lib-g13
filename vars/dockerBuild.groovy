@@ -17,7 +17,7 @@ def call(Map config = [:]){
         def content = libraryResource("docker/${template}")
         // create a file inside the workspace 
         writeFile(
-            file: dockerfile
+            file: dockerfile,
             text: content  
         )
     }
@@ -29,7 +29,7 @@ def call(Map config = [:]){
     sh """
     docker build -t ${fullImageName} -f ${dockerfile} .
     """
-    
+
     echo "Docker image built: ${fullImageName}"
     return fullImageName
 
