@@ -8,7 +8,7 @@ pipeline {
                 git 'https://github.com/keoKAY/reactjs-devop8-template'
             }
         }
-        stage("Code Scan V2"){
+        stage("Code Scan"){
             when{
                 expression { false }
             }
@@ -27,26 +27,7 @@ pipeline {
                 }
             }
         }
-        stage("Code Scan"){
-            when { 
-                expression {false }
-            }
-            environment {
-                scannerHome= tool 'sonar-scanner' 
-            }
-            steps{
-                script{
-                    def projectKey = 'reactjs-devops13-template' 
-                    def projectName = 'ReactjsDevOps13template'
-                    def projectVersion = '1.0.0'  
-                    sonarScan("${projectName}","${projectKey}","${projectVersion}")
-                }      
-            }        
-            }
-                
-
- 
-        
+       
         stage("Build"){
             steps{
                script{
