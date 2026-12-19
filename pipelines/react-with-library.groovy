@@ -8,6 +8,32 @@ pipeline {
                 git 'https://github.com/keoKAY/reactjs-devop8-template'
             }
         }
+
+        stage("Install Dependencies "){
+            steps{
+                sh "npm ci" // clean install  
+            }
+        }
+        stage("OWSAP Dependency Check"){
+            steps{
+            
+                script{
+                    dependencyScan(
+                        name: "${env.JOB_NAME}", 
+                        scanPath: '.', 
+                        reportDir: 'dependency-check-report', 
+                        scanExcludes: [
+                                '**/node_modules/**',
+                                '**/build/**',
+                                '**/dist/**',
+                                '**/.next/**',
+                                '**/coverage/**',
+                                '**/.git/**'
+                        ]
+                    )
+                }
+            }
+        }
         stage("Code Scan"){
             when{
                 expression { false }
