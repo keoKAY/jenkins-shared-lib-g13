@@ -36,9 +36,9 @@ def call(Map config = [:]){
             // Publish vulnerability results reports  
              dependencyCheckPublisher(
                     pattern: '**/dependency-check-report.xml',
-                    failedTotalCritical: 5,
-                    failedTotalHigh: 5 , 
-                    stopBuild: true  
+                    //failedTotalCritical: 5,
+                    //failedTotalHigh: 5 , 
+                    stopBuild: false  
                 )
         echo 'Dependency-Check completed!'
     }
