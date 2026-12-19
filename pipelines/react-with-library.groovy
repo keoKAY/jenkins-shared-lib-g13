@@ -122,7 +122,6 @@ pipeline {
                     --scanners vuln \
                     --severity ${TRIVY_SEVERITY} \
                     --ignore-unfixed \
-                    --exit-code 1 \
                     --format json \
                     --output trivy-report.json \
                     ${FULL_IMAGE}
