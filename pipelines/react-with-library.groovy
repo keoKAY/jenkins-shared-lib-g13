@@ -1,6 +1,9 @@
 @Library('shared-lib@master') _
 pipeline {
     agent any 
+    tools {
+        nodejs 'node-v22'
+    }
     stages {
         stage('Code Checkout') {
             steps {
