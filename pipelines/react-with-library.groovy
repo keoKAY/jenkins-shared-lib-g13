@@ -58,6 +58,9 @@ pipeline {
         }
        
         stage("Build"){
+            when{
+                expression { false }
+            }
             steps{
                script{
                 def imageName = dockerBuild(
